@@ -1,0 +1,278 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "2f58d273-fd39-4344-9fb6-e1a42fe81943",
+              "name": "client_id",
+              "value": "client_id_here",
+              "type": "string"
+            },
+            {
+              "id": "25475456-06b2-47c0-839e-cfe38384be95",
+              "name": "client_secret",
+              "value": "client_secret_here",
+              "type": "string"
+            },
+            {
+              "id": "49dabaea-64da-458d-9cd5-5c308284b98c",
+              "name": "redirect_uri",
+              "value": "your_redirect_url_here",
+              "type": "string"
+            },
+            {
+              "id": "dcc2dc9a-8bd3-48af-92ba-484a2b1d42a1",
+              "name": "authBaseUrl",
+              "value": "https://accounts.zoho.eu",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -64,
+        -16
+      ],
+      "id": "81042798-652c-4f72-aa6d-ae05599376fc",
+      "name": "Zoho Credentials"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $json.authBaseUrl }}/oauth/v2/token",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "refresh_token",
+              "value": "your_refreh_token_here"
+            },
+            {
+              "name": "client_id",
+              "value": "={{ $json.client_id }}"
+            },
+            {
+              "name": "client_secret",
+              "value": "={{ $json.client_secret }}"
+            },
+            {
+              "name": "scope",
+              "value": "Desk.tickets.ALL,Desk.contacts.READ,Desk.search.READ,ZohoSearch.securesearch.READ,ZohoCRM.modules.ALL,ZohoCRM.settings.ALL,ZohoCRM.coql.READ,ZohoCRM.notifications.ALL"
+            },
+            {
+              "name": "grant_type",
+              "value": "refresh_token"
+            },
+            {
+              "name": "redirect_uri",
+              "value": "={{ $json.redirect_uri }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        208,
+        -16
+      ],
+      "id": "131a1f1f-9775-4eee-9cac-0e3c00835bc7",
+      "name": "Refresh Access Token"
+    },
+    {
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        -272,
+        -16
+      ],
+      "id": "9e724fd6-bcf0-48b4-a996-4f132836e756",
+      "name": "When Executed by Another Workflow"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "d6d1d6e5-e19e-4013-81de-85ceb271345e",
+              "name": "access_token",
+              "value": "={{ $json.access_token }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        416,
+        -16
+      ],
+      "id": "e1d7824a-38b6-445c-b190-495dddf3f985",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a6670e9d-4ce8-4a7a-b144-1367822bece8",
+              "name": "scope",
+              "value": "ZohoSearch.securesearch.READ,ZohoCRM.modules.ALL,ZohoCRM.settings.ALL,ZohoCRM.coql.READ,ZohoCRM.notifications.ALL",
+              "type": "string"
+            },
+            {
+              "id": "ab1ce94e-1aa4-420c-852f-1d320c2b67ac",
+              "name": "baseUrl",
+              "value": "https://desk.zoho.eu",
+              "type": "string"
+            },
+            {
+              "id": "826695ba-245a-43f4-9386-33c2579544a0",
+              "name": "client_id",
+              "value": "your_client_id_here",
+              "type": "string"
+            },
+            {
+              "id": "0d8add16-54df-453d-a17a-d1805f96479d",
+              "name": "client_secret",
+              "value": "your_client_secret_here",
+              "type": "string"
+            },
+            {
+              "id": "77f5e452-427a-4ac3-b8c1-4c5e4d248120",
+              "name": "redirect_uri",
+              "value": "your_redirect_uri_here",
+              "type": "string"
+            },
+            {
+              "id": "c07fc9ff-3eb4-48da-ba8a-9e20c71a5b8d",
+              "name": "authBaseUrl",
+              "value": "https://accounts.zoho.eu",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -128,
+        240
+      ],
+      "id": "7bb2a871-24f6-456c-8656-db4f5115bf3e",
+      "name": "ZOHO API Credentials1"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('ZOHO API Credentials1').item.json.authBaseUrl }}/oauth/v2/token",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "code",
+              "value": "your_auth_code_from_self_client_settings"
+            },
+            {
+              "name": "client_id",
+              "value": "={{ $json.client_id }}"
+            },
+            {
+              "name": "client_secret",
+              "value": "={{ $json.client_secret }}"
+            },
+            {
+              "name": "scope",
+              "value": "={{ $json.scope }}"
+            },
+            {
+              "name": "redirect_uri",
+              "value": "={{ $json.redirect_uri }}"
+            },
+            {
+              "name": "grant_type",
+              "value": "authorization_code"
+            },
+            {
+              "name": "access_type",
+              "value": "offline"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        128,
+        240
+      ],
+      "id": "df3e840a-cd03-46f2-a47e-7b183c109054",
+      "name": "ZOHO Self Auth Grant1",
+      "notesInFlow": true,
+      "notes": "Use this to get the refresh token if it got revoked, go to zoho and self client then enter the correct scope (you'll find it in the credentials node)"
+    }
+  ],
+  "connections": {
+    "Zoho Credentials": {
+      "main": [
+        [
+          {
+            "node": "Refresh Access Token",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Refresh Access Token": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "node": "Zoho Credentials",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "ZOHO API Credentials1": {
+      "main": [
+        [
+          {
+            "node": "ZOHO Self Auth Grant1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "meta": {
+    "instanceId": "c28e486c12aee84becc8cfc6aae880d05e4adcef310aed69df03254f84316f30"
+  }
+}
